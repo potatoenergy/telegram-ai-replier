@@ -1,4 +1,4 @@
-FROM composer:2.10 AS vendor
+FROM composer:2.10.3 AS vendor
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ RUN composer install \
     --prefer-dist \
     --ignore-platform-reqs
 
-FROM php:8.5-fpm-alpine
+FROM php:8.5.11-fpm-alpine
 
 LABEL org.opencontainers.image.source=https://github.com/potatoenergy/telegram-ai-replier
 LABEL org.opencontainers.image.description="A modular Telegram bot using AI for business replies"
