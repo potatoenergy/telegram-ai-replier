@@ -1,19 +1,24 @@
 ---
+name: telegram-ai-replier
 services:
   telegram-ai-replier:
-    build: .
+    build:
+      context: .
     container_name: telegram-ai-replier
     cpus: '0.5'
     env_file:
       - .env
     extra_hosts:
       - api.telegram.org:149.154.167.220
+    hostname: potatoenergy.telegram-ai-replier
     healthcheck:
       interval: 30s
       retries: 3
       start_period: 10s
-      test: ["CMD", "curl", "-f", "http://localhost/"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1/"]
       timeout: 10s
+    image: telegram-ai-replier:local
+    init: true
     logging:
       driver: json-file
       options:
@@ -21,10 +26,9 @@ services:
         max-size: 10m
     mem_limit: 256m
     pids_limit: 100
-    ports:
-      - '8008:80'
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+    stop_grace_period: 15s
     volumes:
       - /etc/localtime:/etc/localtime:ro
