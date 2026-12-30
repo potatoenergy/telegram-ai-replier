@@ -1,38 +1,3 @@
-# Version control
-.git
-.gitignore
-.gitlab-ci.yml
-.github
-
-# IDE and editor files
-.idea
-.vscode
-*.swp
-*.swo
-*~
-
-# Environment files (never include secrets in Docker image)
 .env
-.env.local
-.env.*.local
-!.env.example
-
-# Documentation (not needed in runtime)
-LICENSE
+.git
 *.md
-!README.md
-
-# Docker files (not needed inside container)
-docker-compose*.yml
-docker-compose*.yaml
-Dockerfile
-.dockerignore
-
-# Build artifacts and logs
-*.log
-data/
-vendor/
-
-# OS files
-.DS_Store
-Thumbs.db
